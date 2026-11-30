@@ -333,7 +333,7 @@ function giveRealityRewards(realityProps) {
 
   if (Teresa.isRunning) {
     const current = Teresa.runRewardMultiplier;
-    const newMultiplier = Teresa.rewardMultiplier(player.antimatter);
+    const newMultiplier = Teresa.rewardMultiplier(player.records.thisReality.maxAM);
     const isHigher = newMultiplier > current;
     const modalText = `Вы выполнили Реальность Терезы! ${isHigher
       ? `Поскольку вы достигли большего количества антиматерии, награда
@@ -341,8 +341,8 @@ function giveRealityRewards(realityProps) {
       : `Поскольку вы не достигли большего количества антиматерии, награда
       не возросла`}.`;
     Modal.message.show(modalText, {}, 2);
-    if (Currency.antimatter.gt(player.celestials.teresa.bestRunAM)) {
-      player.celestials.teresa.bestRunAM = Currency.antimatter.value;
+    if (player.records.thisReality.maxAM.gt(player.celestials.teresa.bestRunAM)) {
+      player.celestials.teresa.bestRunAM = player.records.thisReality.maxAM;
       player.celestials.teresa.bestAMSet = Glyphs.copyForRecords(Glyphs.active.filter(g => g !== null));
 
       // Encode iM values into the RM variable as e10000 * iM in order to only require one prop
@@ -699,6 +699,7 @@ export function finishProcessReality(realityProps) {
   Currency.dilatedTime.reset();
   player.records.thisInfinity.maxAM = DC.D0;
   player.records.thisEternity.maxAM = DC.D0;
+  player.records.thisReality.maxAM = DC.D0;
   player.records.thisReality.maxDT = DC.D0;
   player.dilation.lastEP = DC.DM1;
   Currency.antimatter.reset();
