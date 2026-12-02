@@ -153,6 +153,7 @@ window.pluralize = function pluralize(word, amount) {
   if (word === "е") return "х";
   if (word === "Очка") return "Очков";
   if (word === "алхимический") return "алхимических";
+  if (word === "покупки") return "покупок";
   if (word === "нового") word = "новая";
   if (word.endsWith("ок") || word === "Очко") word = word.slice(0, -2) + "к";
   if (word.endsWith("на")) return word.slice(0, -1) + "о";
